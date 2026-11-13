@@ -3,9 +3,9 @@ members = ["yelp_fusion_rs"]
 resolver = "3"
 
 [workspace.package]
-version = "0.2.4"
+version = "0.2.5"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 authors = ["Todd Everett Griffin <tgriffin115@gmail.com>"]
 readme = "README.md"
 repository = "https://github.com/goddtriffin/yelp-fusion-rs"
@@ -19,12 +19,9 @@ include = ["**/*.rs", "Cargo.toml", "LICENSE", "README.md"]
 [workspace.lints.rust]
 unsafe_code = { level = "forbid", priority = 0 }
 unfulfilled_lint_expectations = { level = "forbid", priority = 1 }
+unused = { level = "deny", priority = -1 }
 
 [workspace.lints.clippy]
-use_self = { level = "allow", priority = 1 }
-allow_attributes = { level = "forbid", priority = 1 }
-multiple_crate_versions = { level = "allow", priority = 1 }
-nursery = { level = "allow", priority = 0 }
 all = { level = "deny", priority = -1 }
 correctness = { level = "deny", priority = -1 }
 suspicious = { level = "deny", priority = -1 }
@@ -33,13 +30,23 @@ complexity = { level = "deny", priority = -1 }
 perf = { level = "deny", priority = -1 }
 pedantic = { level = "deny", priority = -1 }
 cargo = { level = "deny", priority = -1 }
+nursery = { level = "allow", priority = 0 }
+allow_attributes = { level = "forbid", priority = 1 }
+multiple_crate_versions = { level = "allow", priority = 1 }
+
+[workspace.lints.cargo]
+correctness = { level = "deny", priority = -1 }
+suspicious = { level = "deny", priority = -1 }
+style = { level = "deny", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+manual_readme = { level = "allow", priority = 1 }
 
 [workspace.dependencies]
 # tokio
-tokio = { version = "1.53.1", features = ["full"] }
+tokio = { version = "1.54.1", features = ["full"] }
 
 # http request
-reqwest = { version = "0.13.4", default-features = false, features = [
+reqwest = { version = "0.13.5", default-features = false, features = [
   "json",
   "rustls",
   "query",
@@ -49,4 +56,4 @@ bytes = "1.12.1"
 
 # serde
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.151"
+serde_json = "1.0.154"

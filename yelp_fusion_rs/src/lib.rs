@@ -45,8 +45,6 @@
 //!
 //! For more examples, check out the `examples` directory within the repository.
 
-extern crate core;
-
 pub mod endpoints;
 pub mod error;
 pub mod models;
